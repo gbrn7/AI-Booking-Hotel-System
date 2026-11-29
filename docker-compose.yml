@@ -80,3 +80,15 @@ services:
       - .env
     volumes:
       - ./data/evolution:/evolution/instances:Z
+
+volumes:
+  evolution_instances:
+    name: hotel_booking_evolution_instances
+  postgres_data:
+    name: hotel_booking_postgres_data
+  redis_data:
+    name: hotel_booking_redis_data
+
+networks:
+  hotel-booking-agent-network:
+    driver: bridge
