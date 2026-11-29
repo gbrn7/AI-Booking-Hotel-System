@@ -69,15 +69,14 @@ services:
       - backend
 
   evolution-api:
-    image: docker.io/evoapicloud/evolution-api:v2.1.2
+    image: docker.io/evoapicloud/evolution-api:latest
     container_name: hotel-evolution-api
     restart: always
     profiles:
       - full
     ports:
       - "8093:8083"
-    environment:
-      - SERVER_PORT=8083
-      - AUTHENTICATION_API_KEY=${EVOLUTION_API_KEY:-hotel_evolution_secret_key}
+    env_file:
+      - .env
     volumes:
       - ./data/evolution:/evolution/instances:Z
