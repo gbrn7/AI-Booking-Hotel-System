@@ -85,7 +85,7 @@ services:
       - hotel-booking-agent-network
 
   evolution-api:
-    image: docker.io/evoapicloud/evolution-api:v2.3.7
+    image: docker.io/evoapicloud/evolution-api:latest
     container_name: hotel-evolution-api
     restart: always
     profiles:
