@@ -18,6 +18,8 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
+    networks:
+      - hotel-booking-agent-network
 
   backend:
     image: ${BACKEND_REGISTRY_URL}/${BACKEND_IMAGE_NAME}:${BACKEND_IMAGE_TAG}
@@ -48,6 +50,8 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    networks:
+      - hotel-booking-agent-network
 
   frontend:
     image: ${FRONTEND_REGISTRY_URL}/${FRONTEND_IMAGE_NAME}:${FRONTEND_IMAGE_TAG}
@@ -67,6 +71,18 @@ services:
       - NEXTAUTH_URL=${NEXTAUTH_URL:-http://localhost:3000}
     depends_on:
       - backend
+    networks:
+      - hotel-booking-agent-network
+
+  redis:
+    container_name: hotel-redis
+    image: docker.io/library/redis:7-alpine
+    restart: always
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    networks:
+      - hotel-booking-agent-network
 
   evolution-api:
     image: docker.io/evoapicloud/evolution-api:latest
@@ -80,6 +96,10 @@ services:
       - .env
     volumes:
       - ./data/evolution:/evolution/instances:Z
+    depends_on:
+      - redis
+    networks:
+      - hotel-booking-agent-network
 
 volumes:
   evolution_instances:
